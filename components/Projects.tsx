@@ -1,0 +1,52 @@
+'use client'
+
+import { useState } from 'react'
+import { featured, projects } from '../lib/content'
+import Tabs from './Tabs'
+
+const work = [
+  { name: 'Compliance assistant', summary: 'Answers policy questions for a banking client and checks every cited clause. Lookup time fell 61% in a timed test.', tag: 'NeuroNet Solutions' },
+  { name: 'Billing-dispute tool', summary: 'Drafts explanations for disputed charges. Median investigation time fell 33% across 800+ cases.', tag: 'VSoft Corp' },
+]
+
+export default function Projects() {
+  const [tab, setTab] = useState('Featured')
+  return (
+    <section id="projects">
+      <h2>Projects</h2>
+      <Tabs label="Project type" names={['Featured', 'Side projects']} value={tab} onChange={setTab} />
+      {tab === 'Featured' ? (
+        <div className="grid">
+          <article className="card wide">
+            <h3>{featured.name}</h3>
+            <p>{featured.summary} {featured.facts.join(', ')}.</p>
+            <p className="tags">{featured.stack.map((t) => <span key={t}>{t}</span>)}</p>
+            <details>
+              <summary>How it works</summary>
+              <ol>
+                {featured.stages.map((s) => <li key={s.name}><strong>{s.name}.</strong> {s.detail}</li>)}
+              </ol>
+            </details>
+          </article>
+          {work.map((w) => (
+            <article className="card" key={w.name}>
+              <h3>{w.name}</h3>
+              <p>{w.summary}</p>
+              <p className="tags"><span>{w.tag}</span></p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="grid">
+          {projects.map((p) => (
+            <article className="card" key={p.name}>
+              <h3>{p.name}</h3>
+              <p>{p.summary}</p>
+              <p className="tags">{p.stack.map((t) => <span key={t}>{t}</span>)}</p>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
