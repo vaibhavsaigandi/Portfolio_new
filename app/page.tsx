@@ -3,12 +3,16 @@ import { profile, experience, education } from '../lib/content'
 import Illustration from '../components/Illustration'
 import Scene from '../components/Scene'
 import NightSky from '../components/NightSky'
+import DaySky from '../components/DaySky'
 import ThemeToggle from '../components/ThemeToggle'
 import SearchBox from '../components/SearchBox'
 import SectionNav from '../components/SectionNav'
 import Skills from '../components/Skills'
 import Projects from '../components/Projects'
 import Contact from '../components/Contact'
+import Stats from '../components/Stats'
+import Motion from '../components/Motion'
+import { Briefcase, Building2, CircleHelp, CodeXml, GraduationCap, LayoutGrid, Mail, UserRound } from 'lucide-react'
 
 const table = [
   ['What it is', 'Web apps from the database to the screen.', 'Systems that find the right passage before a model answers.'],
@@ -30,8 +34,10 @@ export default function Page() {
         <SearchBox />
       </header>
       <SectionNav />
+      <Motion />
       <Scene />
       <NightSky />
+      <DaySky />
       <main>
         <section id="about" className="about">
           <h1>{profile.name}</h1>
@@ -46,26 +52,27 @@ export default function Page() {
                 I build <strong>full-stack products</strong> and the <strong>retrieval systems</strong> behind AI answers.
               </p>
               <div className="actions">
-                <a className="button" href={`mailto:${profile.email}`}>Email me</a>
-                <a className="button" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-                <a className="button" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+                <a className="button" href="#contact"><Mail className="icon" aria-hidden="true" />Email me</a>
+                <a className="button" href={profile.github}><CodeXml className="icon" aria-hidden="true" />GitHub</a>
+                <a className="button" href={profile.linkedin}><UserRound className="icon" aria-hidden="true" />LinkedIn</a>
               </div>
             </div>
             <div id="stage" className="stage">
               <Illustration />
             </div>
           </div>
+          <Stats />
         </section>
 
         <Skills />
         <Projects />
 
         <section id="experience">
-          <h2>Experience</h2>
+          <h2><Briefcase className="icon" aria-hidden="true" />Experience</h2>
           {experience.map((job, i) => (
             <details key={job.company} open={i === 0}>
               <summary>
-                <span><strong>{job.company}</strong>, {job.role}</span>
+                <span><Building2 className="icon" aria-hidden="true" /><strong>{job.company}</strong>, {job.role}</span>
                 <small>{job.dates}</small>
               </summary>
               <ul>
@@ -73,7 +80,7 @@ export default function Page() {
               </ul>
             </details>
           ))}
-          <h3>Education</h3>
+          <h3><GraduationCap className="icon" aria-hidden="true" />Education</h3>
           {education.map((e) => (
             <p className="school" key={e.school}>
               <span><strong>{e.school}</strong>, {e.degree}</span>
@@ -83,7 +90,7 @@ export default function Page() {
         </section>
 
         <section id="work">
-          <h2>What I do</h2>
+          <h2><LayoutGrid className="icon" aria-hidden="true" />What I do</h2>
           <div className="table-wrap">
             <table>
               <thead>
@@ -101,7 +108,7 @@ export default function Page() {
         <Contact />
 
         <section className="faqs" aria-labelledby="faq-title">
-          <h3 id="faq-title">FAQs</h3>
+          <h3 id="faq-title"><CircleHelp className="icon" aria-hidden="true" />FAQs</h3>
           {faqs.map(([q, a]) => (
             <details key={q}>
               <summary><strong>{q}</strong></summary>
