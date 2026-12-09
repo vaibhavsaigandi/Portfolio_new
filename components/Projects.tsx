@@ -3,10 +3,10 @@
 import { useState } from 'react'
 import { featured, projects } from '../lib/content'
 import Tabs from './Tabs'
-import { FileSearch, FolderOpen, ReceiptText, Rocket, ShieldCheck } from 'lucide-react'
+import { CodeXml, FileSearch, FolderOpen, ReceiptText, Rocket, ShieldCheck } from 'lucide-react'
 
 const work = [
-  { name: 'Compliance assistant', summary: 'Answers policy questions for a banking client and checks every cited clause. Lookup time fell 61% in a timed test.', tag: 'NeuroNet Solutions', icon: ShieldCheck },
+  { name: 'Compliance assistant', summary: 'Answers policy questions and checks every cited clause. Lookup time fell 61% in a timed test.', tag: 'NeuroNet Solutions', icon: ShieldCheck },
   { name: 'Billing-dispute tool', summary: 'Drafts explanations for disputed charges. Median investigation time fell 33% across 800+ cases.', tag: 'VSoft Corp', icon: ReceiptText },
 ]
 
@@ -22,12 +22,9 @@ export default function Projects() {
             <h3><FileSearch className="icon" aria-hidden="true" />{featured.name}</h3>
             <p>{featured.summary} {featured.facts.join(', ')}.</p>
             <p className="tags">{featured.stack.map((t) => <span key={t}>{t}</span>)}</p>
-            <details>
-              <summary>How it works</summary>
-              <ol>
-                {featured.stages.map((s) => <li key={s.name}><strong>{s.name}.</strong> {s.detail}</li>)}
-              </ol>
-            </details>
+            <ol className="flow" aria-label="How ProdRAG works">
+              {featured.stages.map((s) => <li key={s.name}><strong>{s.name}</strong><span>{s.detail}</span></li>)}
+            </ol>
           </article>
           {work.map((w) => (
             <article className="card" key={w.name}>
@@ -43,6 +40,7 @@ export default function Projects() {
             <article className="card" key={p.name}>
               <h3><Rocket className="icon" aria-hidden="true" />{p.name}</h3>
               <p>{p.summary}</p>
+              {p.code && <p><a href={p.code}><CodeXml className="icon" aria-hidden="true" />Code on GitHub</a></p>}
               <p className="tags">{p.stack.map((t) => <span key={t}>{t}</span>)}</p>
             </article>
           ))}

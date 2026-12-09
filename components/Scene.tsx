@@ -12,8 +12,8 @@ export default function Scene() {
     let stopped = false
     let cleanup = () => {}
 
-    // Loaded after the page, so Three.js never delays the text.
-    Promise.all([import('three'), import('./index3d')]).then(([THREE, model]) => {
+    // Loaded once the page is idle, so Three.js never delays the text.
+    const start = () => Promise.all([import('three'), import('./index3d')]).then(([THREE, model]) => {
       if (stopped || !canvas.current) return
       let renderer: InstanceType<typeof THREE.WebGLRenderer>
       try {
@@ -43,13 +43,12 @@ export default function Scene() {
         materials.glass.color.set(ink)
         const night = root.dataset.theme === 'night'
         index.hat.visible = night
-                dirty = true
+        dirty = true
       }
 
       const rig = new THREE.Group()
       const index = model.makeIndex(materials)
-      const cards = Array.from({ length: 12 }, () => model.makeCard(materials))
-      rig.add(index.body, ...cards)
+      rig.add(index.body)
       scene.add(rig)
 
       let width = 0
@@ -149,16 +148,6 @@ export default function Scene() {
         const arm = waving ? -1.9 + Math.sin(time * 9) * 0.35 : 0
         index.wave.rotation.z += (arm - index.wave.rotation.z) * ease(8)
 
-        cards.forEach((card, i) => {
-          const pose = model.formation(section, i, cards.length, time)
-          const k = ease(4)
-          card.position.x += (pose.x - card.position.x) * k
-          card.position.y += (pose.y - card.position.y) * k
-          card.position.z += (pose.z - card.position.z) * k
-          card.rotation.z += (pose.tilt - card.rotation.z) * k
-          card.scale.setScalar(card.scale.x + (pose.size - card.scale.x) * k)
-        })
-
         renderer.render(scene, camera)
       }
 
@@ -191,7 +180,16 @@ export default function Scene() {
       }
     })
 
-    return () => { stopped = true; cleanup() }
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(() => start(), { timeout: 2000 })
+      : window.setTimeout(start, 600)
+
+    return () => {
+      stopped = true
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle)
+      cleanup()
+    }
   }, [])
 
   return <canvas ref={canvas} className="scene" aria-hidden="true" />
