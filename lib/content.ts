@@ -7,6 +7,8 @@ export const profile = {
     'Software engineer in California with 3+ years of production work in Python, Java and JavaScript.',
   // Paste a Web3Forms access key here (it is safe to be public) and the contact form sends messages itself.
   formKey: '',
+  // The public address, used for link previews.
+  site: 'https://vaibhavsaigportfolio.vercel.app',
   linkedin: 'https://www.linkedin.com/in/saivaibhavgandi/',
   github: 'https://github.com/vaibhavsaigandi',
 }
@@ -20,13 +22,9 @@ export const experience: Job[] = [
     dates: 'Jan 2026 to present',
     place: 'Remote',
     points: [
-      'Designed and built a compliance assistant for a banking client: ingestion pipeline, async FastAPI service on AWS, and a React interface that streams answers. Policy lookup time fell 61% in a 20-person timed test.',
-      'Reached 80% adoption among eligible employees within six weeks of launch.',
-      'Raised top-3 retrieval accuracy from 69% to 88% with hybrid search and reranking over 5,000 documents.',
-      'Built citation validation that checks every cited clause exists before an answer is shown.',
-      'Cut approval-to-searchable time from 8 hours to 35 minutes with incremental indexing.',
-      'Built LangGraph agents using function calling and MCP, cutting manual task time 40%, and an LLM-as-judge benchmark that cut cost per query 35%.',
-      'Own CI/CD, monitoring and on-call, review pull requests and mentor a junior engineer.',
+      'Designed and built a compliance assistant (ingestion pipeline, async FastAPI service on AWS, streaming React interface). Policy lookup time fell 61% in a 20-person timed test, and 80% of eligible employees adopted it within six weeks.',
+      'Raised top-3 retrieval accuracy from 69% to 88% over 5,000 documents with hybrid search and reranking.',
+      'Built LangGraph agents using function calling and MCP that cut manual task time 40%.',
     ],
   },
   {
@@ -70,7 +68,7 @@ export const education = [
 ]
 
 export type Kind = 'Web apps' | 'Tools and experiments'
-export type Project = { name: string; kind: Kind; summary: string; stack: string[] }
+export type Project = { name: string; kind: Kind; summary: string; stack: string[]; code?: string }
 
 export const featured = {
   name: 'ProdRAG',
@@ -93,6 +91,7 @@ export const projects: Project[] = [
     kind: 'Web apps',
     summary: 'A niche job board with separate, role-based dashboards for employers and applicants.',
     stack: ['React', 'Node.js', 'MongoDB'],
+    code: 'https://github.com/vaibhavsaigandi/Job-portal-app',
   },
   {
     name: 'QuickChat',
