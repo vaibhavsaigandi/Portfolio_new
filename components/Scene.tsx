@@ -58,7 +58,7 @@ export default function Scene() {
       const resize = () => {
         width = root.clientWidth
         height = window.innerHeight
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
         renderer.setSize(width, height)
         camera.aspect = width / height
         // At z = 0, one world unit is one CSS pixel.

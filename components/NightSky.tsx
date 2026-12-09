@@ -96,7 +96,7 @@ export default function NightSky() {
       const build = () => {
         width = root.clientWidth
         height = window.innerHeight
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
         renderer.setSize(width, height)
         camera.right = width
         camera.top = height
@@ -171,7 +171,7 @@ export default function NightSky() {
         renderer.render(scene, camera)
       }
 
-      const onMove = (e: PointerEvent) => { pointer.x = e.clientX / width - 0.5 }
+      const onMove = (e: PointerEvent) => { pointer.x = e.clientX / window.innerWidth - 0.5 }
       const onScroll = () => { dirty = true }
       const sync = () => {
         cancelAnimationFrame(frame)
