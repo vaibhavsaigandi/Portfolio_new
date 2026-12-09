@@ -12,7 +12,7 @@ import Projects from '../components/Projects'
 import Contact from '../components/Contact'
 import Stats from '../components/Stats'
 import Motion from '../components/Motion'
-import { Briefcase, Building2, CodeXml, GraduationCap, Mail, UserRound } from 'lucide-react'
+import { BookOpen, Briefcase, Building2, CodeXml, GraduationCap, Mail, UserRound } from 'lucide-react'
 
 export default function Page() {
   return (
@@ -37,6 +37,7 @@ export default function Page() {
                 <a className="button" href="#contact"><Mail className="icon" aria-hidden="true" />Email me</a>
                 <a className="button" href={profile.github}><CodeXml className="icon" aria-hidden="true" />GitHub</a>
                 <a className="button" href={profile.linkedin}><UserRound className="icon" aria-hidden="true" />LinkedIn</a>
+                <a className="button" href="/blog"><BookOpen className="icon" aria-hidden="true" />Blog</a>
               </div>
             </div>
             <div id="stage" className="stage">
