@@ -1,12 +1,22 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js (App Router, static export) with React and TypeScript.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build    # static site in out/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Most text is in `lib/content.ts`. The "What I do" table and FAQs are in `app/page.tsx`;
+the two work projects are in `components/Projects.tsx`.
 
-## Expanding the ESLint configuration
+The 3D character is `components/Scene.tsx` (movement) and `components/index3d.ts` (shapes),
+built with Three.js. Without WebGL the flat drawing shows instead.
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The black-and-white night theme is the default: `components/NightSky.tsx` draws the backdrop, and the
+colours are at the end of `app/globals.css`. The button at the top switches to the day look.
+
+The day theme's morning sky is `components/DaySky.tsx`.
+
+The contact form has no server. To have it send messages itself, get a free access key at web3forms.com and put it in `formKey` in `lib/content.ts`. Without a key it opens an email draft and offers Gmail and copy options.
+
+Layout inspired by Easlo's "Personal Portfolio" Notion template. Code and art are original.
