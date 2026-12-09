@@ -20,6 +20,7 @@ export default function Page() {
       <header className="top">
         <ThemeToggle />
         <SearchBox />
+        <a className="search-open" href="/blog"><BookOpen className="icon" aria-hidden="true" />Blog</a>
       </header>
       <SectionNav />
       <Motion />
@@ -37,7 +38,6 @@ export default function Page() {
                 <a className="button" href="#contact"><Mail className="icon" aria-hidden="true" />Email me</a>
                 <a className="button" href={profile.github}><CodeXml className="icon" aria-hidden="true" />GitHub</a>
                 <a className="button" href={profile.linkedin}><UserRound className="icon" aria-hidden="true" />LinkedIn</a>
-                <a className="button" href="/blog"><BookOpen className="icon" aria-hidden="true" />Blog</a>
               </div>
             </div>
             <div id="stage" className="stage">
