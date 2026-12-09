@@ -6,6 +6,9 @@ import './globals.css'
 export const metadata: Metadata = {
   title: `${profile.name}, software engineer`,
   description: profile.headline,
+  metadataBase: new URL(profile.site),
+  openGraph: { type: 'website', url: '/', title: `${profile.name}, software engineer`, description: profile.headline },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

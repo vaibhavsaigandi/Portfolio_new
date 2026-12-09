@@ -12,19 +12,7 @@ import Projects from '../components/Projects'
 import Contact from '../components/Contact'
 import Stats from '../components/Stats'
 import Motion from '../components/Motion'
-import { Briefcase, Building2, CircleHelp, CodeXml, GraduationCap, LayoutGrid, Mail, UserRound } from 'lucide-react'
-
-const table = [
-  ['What it is', 'Web apps from the database to the screen.', 'Systems that find the right passage before a model answers.'],
-  ['Tools', 'React, TypeScript, Node.js, FastAPI, Spring Boot, PostgreSQL', 'LangGraph, hybrid search, reranking, FAISS, SQLite-vec, MCP'],
-  ['One result', 'Cut p95 page load from 1.8s to 740ms.', 'Raised top-3 retrieval accuracy from 69% to 88%.'],
-]
-
-const faqs = [
-  ['What are you working on now?', `${experience[0].role} at ${experience[0].company}. ${experience[0].points[0]}`],
-  ['Which languages do you use most?', 'Python, Java and JavaScript or TypeScript.'],
-  ['Where did you study?', education.map((e) => `${e.degree}, ${e.school} (${e.dates}).`).join(' ')],
-]
+import { Briefcase, Building2, CodeXml, GraduationCap, Mail, UserRound } from 'lucide-react'
 
 export default function Page() {
   return (
@@ -43,14 +31,8 @@ export default function Page() {
           <h1>{profile.name}</h1>
           <div className="intro">
             <div>
-              <h2>Hello, I’m Vaibhav.</h2>
-              <p>
-                I’m a <strong>software engineer</strong> in California with 3+ years of production work in Python,
-                Java and JavaScript.
-              </p>
-              <p>
-                I build <strong>full-stack products</strong> and the <strong>retrieval systems</strong> behind AI answers.
-              </p>
+              <h2>{profile.headline}</h2>
+              <p>{profile.intro}</p>
               <div className="actions">
                 <a className="button" href="#contact"><Mail className="icon" aria-hidden="true" />Email me</a>
                 <a className="button" href={profile.github}><CodeXml className="icon" aria-hidden="true" />GitHub</a>
@@ -89,33 +71,8 @@ export default function Page() {
           ))}
         </section>
 
-        <section id="work">
-          <h2><LayoutGrid className="icon" aria-hidden="true" />What I do</h2>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr><td /><th scope="col">Full-stack products</th><th scope="col">AI retrieval systems</th></tr>
-              </thead>
-              <tbody>
-                {table.map(([row, a, b]) => (
-                  <tr key={row}><th scope="row">{row}</th><td>{a}</td><td>{b}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
         <Contact />
 
-        <section className="faqs" aria-labelledby="faq-title">
-          <h3 id="faq-title"><CircleHelp className="icon" aria-hidden="true" />FAQs</h3>
-          {faqs.map(([q, a]) => (
-            <details key={q}>
-              <summary><strong>{q}</strong></summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </section>
       </main>
     </>
   )

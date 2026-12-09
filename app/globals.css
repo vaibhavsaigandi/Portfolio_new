@@ -66,9 +66,6 @@ details li { margin-bottom: 0.4rem; }
 #experience h3 { margin-top: 2rem; }
 .school { list-style: none; margin: 0.5rem 0; }
 
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.9rem; }
-th, td { border: 1px solid var(--line); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
 
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 .contact a { overflow-wrap: anywhere; }
@@ -77,12 +74,9 @@ label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
 input, select, textarea { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.7rem; font-weight: 400; font-size: 1rem; }
 .primary { justify-self: start; background: var(--button); color: var(--on-button); border: 0; border-radius: 8px; padding: 0.55rem 1rem; font-weight: 600; }
 
-.faqs { background: var(--wash); border-radius: 10px; padding: 1.25rem; }
-.faqs details:last-child { border-bottom: 0; }
-.faqs p { margin-top: 0; }
 
 .ticks { position: fixed; right: 1rem; top: 35%; display: grid; z-index: 1; }
-.ticks a { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; height: 14px; text-decoration: none; }
+.ticks a { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; height: 24px; text-decoration: none; }
 .ticks a::after { content: ""; width: 16px; height: 2px; background: var(--line); }
 .ticks a[aria-current]::after { background: var(--ink); }
 .ticks span { font-size: 0.75rem; color: var(--soft); opacity: 0; }
@@ -125,9 +119,6 @@ dialog::backdrop { background: rgb(0 0 0 / 0.3); }
   .stage .mascot { max-width: 11rem; }
   .contact { gap: 1rem; }
   .ticks { display: none; }
-  table { min-width: 0; font-size: 0.8rem; }
-  th, td { padding: 0.4rem; }
-  tbody th { width: 3.5rem; }
 }
 
 
@@ -138,10 +129,9 @@ dialog::backdrop { background: rgb(0 0 0 / 0.3); }
 }
 .sky { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; display: none; }
 :root[data-theme="night"] .sky { display: block; }
-:root[data-theme="night"] h1,
-:root[data-theme="night"] h2 { font-family: "Patrick Hand", cursive; font-weight: 400; letter-spacing: 0.02em; }
+h1, h2 { font-family: "Patrick Hand", cursive; font-weight: 400; letter-spacing: 0.02em; }
 /* Solid surfaces keep text readable over the skyline and rain. */
-:root[data-theme="night"] :is(.card, table, .button, .tabs button[aria-pressed="true"], .faqs) { background: rgb(10 10 10 / 0.92); }
+:root[data-theme="night"] :is(.card, .button, .tabs button[aria-pressed="true"]) { background: rgb(10 10 10 / 0.92); }
 :root[data-theme="night"] .contact .primary { text-shadow: none; }
 .top { gap: 0.5rem; }
 :root[data-theme="night"] .top { background: linear-gradient(rgb(0 0 0 / 0.95) 30%, transparent); }
@@ -162,8 +152,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.3); }
 :root[data-theme="day"] .daysky { display: block; }
 :root[data-theme="day"] .top { background: linear-gradient(rgb(169 212 242 / 0.95) 30%, transparent); }
 :root[data-theme="day"] .search-open { color: var(--ink); }
-:root[data-theme="day"] :is(.card, table, .button, .tabs button[aria-pressed="true"], .faqs, input, select, textarea) { background: rgb(255 253 249 / 0.93); }
-:root[data-theme="day"] .actions .button:first-child { background: var(--button); border-color: var(--button); color: var(--on-button); text-shadow: none; }
+:root[data-theme="day"] :is(.card, .button, .tabs button[aria-pressed="true"], input, select, textarea) { background: rgb(255 253 249 / 0.93); }
+:root[data-theme] .actions .button:first-child { background: var(--button); border-color: var(--button); color: var(--on-button); text-shadow: none; }
 
 /* The scenery stays vivid at the sides and fades away behind the words, with no hard edge. */
 .daysky, .sky {
@@ -193,12 +183,9 @@ h2 .icon, h3 .icon, .chips .icon { color: var(--accent, currentColor); }
 .progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent, var(--ink)); transform: scaleX(0); transform-origin: left; z-index: 3; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .reveal.shown { opacity: 1; transform: none; }
-  .about h1, .about .intro > div:first-child > *, .stats li { animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  .about .intro h2 { animation-delay: 80ms; }
-  .about .intro p { animation-delay: 160ms; }
-  .about .actions { animation-delay: 260ms; }
+  .stats li { animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   .stats li:nth-child(1) { animation-delay: 340ms; }
   .stats li:nth-child(2) { animation-delay: 420ms; }
   .stats li:nth-child(3) { animation-delay: 500ms; }
@@ -206,8 +193,6 @@ h2 .icon, h3 .icon, .chips .icon { color: var(--accent, currentColor); }
   .button, .primary, .tabs button { transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s; }
   .button:hover, .primary:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
   .button:active, .primary:active, .tabs button:active { transform: scale(0.96); }
-  .card .icon, .button .icon, .primary .icon { transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  .card:hover .icon, .button:hover .icon, .primary:hover .icon { transform: rotate(-8deg) scale(1.18); }
 }
 @media print { .reveal { opacity: 1; transform: none; } }
 .top .search-open { gap: 0; }
@@ -227,3 +212,14 @@ h2 .icon, h3 .icon, .chips .icon { color: var(--accent, currentColor); }
 :root[data-theme="day"] .button.small { background: var(--paper); }
 .status p { margin: 0 0 0.6rem; font-size: 0.9rem; overflow-wrap: anywhere; }
 .ways { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* ProdRAG pipeline, read left to right. */
+.flow { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
+.flow li { position: relative; display: grid; align-content: start; gap: 0.2rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; }
+.flow strong { font-size: 0.82rem; }
+.flow span { font-size: 0.75rem; line-height: 1.35; color: var(--soft); }
+.flow li + li::before { content: "\2192"; position: absolute; left: -0.95rem; top: 0.5rem; color: var(--soft); }
+@media (max-width: 40rem) {
+  .flow { grid-template-columns: 1fr; }
+  .flow li + li::before { content: "\2193"; left: 50%; top: -1.15rem; }
+}
