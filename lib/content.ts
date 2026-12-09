@@ -5,7 +5,8 @@ export const profile = {
   headline: 'I build full-stack products and the retrieval systems behind AI answers.',
   intro:
     'Software engineer in California with 3+ years of production work in Python, Java and JavaScript.',
-  email: 'vaibhavsaigandi@gmail.com',
+  // Paste a Web3Forms access key here (it is safe to be public) and the contact form sends messages itself.
+  formKey: '',
   linkedin: 'https://www.linkedin.com/in/saivaibhavgandi/',
   github: 'https://github.com/vaibhavsaigandi',
 }
